@@ -1,0 +1,571 @@
+/* =====================================================================
+   PORTFOLIO DANNY - CSS RESPONSIVE (paleta moderna: violeta + cian)
+
+   ESTRATEGIA: "Desktop first"
+   - Estilos base = escritorio. Los @media al final reducen el diseño.
+   - Si dos reglas tienen la misma fuerza, GANA LA QUE ESTÁ MÁS ABAJO.
+   ===================================================================== */
+
+
+/* =====================================================================
+   0. VARIABLES DE COLOR (cambia aquí y se actualiza todo el sitio)
+   ===================================================================== */
+
+:root {
+  /* Fondos (azul-negro profundo) */
+  --bg:         #07080d;
+  --surface:    #0f111a;   /* menú desplegable */
+  --surface-2:  #141725;   /* cards */
+  --border:     rgba(255, 255, 255, 0.08);
+
+  /* Texto */
+  --text:       #f1f3f9;
+  --text-muted: #98a0b3;
+
+  /* Acentos */
+  --accent:       #8b5cf6; /* violeta */
+  --accent-hover: #a78bfa; /* violeta claro (hover, logo) */
+  --accent-2:     #22d3ee; /* cian (.dev, detalles) */
+  --success:      #34d399; /* verde "disponible" */
+
+  /* Degradado de marca: se reutiliza en botón, títulos, etc. */
+  --gradient: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 55%, #22d3ee 100%);
+
+  /* Brillo suave detrás de elementos importantes */
+  --glow: 0 8px 30px rgba(139, 92, 246, 0.35);
+}
+
+
+/* =====================================================================
+   1. RESET Y BASE
+   ===================================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  /* Luz violeta difusa arriba + color de fondo base */
+  background:
+    radial-gradient(60rem 30rem at 50% -20%, rgba(139, 92, 246, 0.22), transparent 65%),
+    radial-gradient(40rem 25rem at 90% 10%, rgba(34, 211, 238, 0.10), transparent 60%),
+    var(--bg);
+  background-repeat: no-repeat;
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+
+/* =====================================================================
+   2. HEADER (encabezado fijo con efecto cristal)
+   ===================================================================== */
+
+header {
+  background: rgba(7, 8, 13, 0.75);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);   /* desenfoca lo que pasa por detrás */
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid var(--border);
+  padding: 0.8rem 0;
+  width: 100%;
+}
+
+.dev {
+  color: var(--accent-2);
+}
+
+.contenedor {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0.8rem clamp(1rem, 4vw, 4rem);
+}
+
+.contenedor .logo {
+  color: var(--accent-hover);
+  font-weight: 800;
+  font-size: 1.5rem;
+  white-space: nowrap;
+}
+
+/* ----- Botón hamburguesa (oculto en escritorio) ----- */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.menu-toggle .linea {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background-color: var(--text-muted);
+  border-radius: 2px;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Transformación a "X" (se activa con JavaScript) */
+.menu-toggle.active .linea:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.menu-toggle.active .linea:nth-child(2) {
+  opacity: 0;
+  transform: translateX(-10px);
+}
+
+.menu-toggle.active .linea:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* ----- Menú de navegación (escritorio) ----- */
+.nav-menu {
+  display: flex;
+  gap: clamp(1rem, 4vw, 6rem);
+}
+
+.nav-menu a {
+  text-decoration: none;
+  font-size: 1.2rem;
+  color: var(--text);
+  font-weight: 700;
+  transition: color 0.3s ease;
+}
+
+.nav-menu a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+
+/* =====================================================================
+   3. CONTENEDOR GENERAL
+   ===================================================================== */
+
+.container-uno {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  color: var(--text);
+}
+
+
+/* =====================================================================
+   4. HERO (primera pantalla)
+   ===================================================================== */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: auto;
+  min-height: 80vh;
+  padding: 2rem 1rem;
+  background: url(Image/programming-background.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  
+}
+
+
+.hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(5, 6, 10, 0.5) 0%,
+        rgba(5, 6, 10, 0.7) 60%,
+        #05060a 100%
+    );
+    z-index: 0;
+}
+
+.hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Fila: circulito + "Disponible para nuevos proyectos" */
+.hero-parrafo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.parrafo-circulo {
+  color: var(--text-muted);
+  font-size: 1.3rem;
+}
+
+/* Punto verde con halo: se nota que significa "disponible" */
+.circulo {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--success);
+  box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.18);
+}
+
+/* Título fluido + texto con degradado blanco -> gris azulado */
+.hero-titulo h1 {
+  font-size: clamp(2.2rem, 7vw, 6rem);
+  line-height: 1.1;
+  text-align: center;
+  overflow-wrap: break-word;
+  background: linear-gradient(180deg, #ffffff 30%, #a9b0c4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Si dentro del h1 hay un <span class="dev">, mantiene su propio color */
+.hero-titulo h1 .dev {
+  -webkit-text-fill-color: var(--accent-2);
+}
+
+.contenedor-boton {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  flex: 0 0 auto;
+}
+
+/* Botón con degradado, texto blanco y brillo */
+.boton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--gradient);
+  margin-top: 10px;
+  padding: 1rem clamp(1.5rem, 3vw, 3rem);
+  color: #ffffff;
+  font-size: 1.6rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-sizing: border-box;
+  box-shadow: var(--glow);
+  transition: filter 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.boton svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.3s ease-in;
+  stroke: #ffffff;
+  stroke-width: 3.2px;
+}
+
+.boton:hover svg {
+  transform: translateX(4px);
+}
+
+.boton:hover {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 36px rgba(139, 92, 246, 0.5);
+}
+
+.boton:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 8px rgba(139, 92, 246, 0.3);
+}
+
+
+/* =====================================================================
+   6. SECCIÓN PROYECTOS (cards)
+   ===================================================================== */
+
+.seccion-proyectos {
+  width: 100%;
+  max-width: 1100px;
+  padding: 2rem 1rem 4rem;
+}
+
+.proyecto-contenedor {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  min-height: 220px;
+  background-color: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* La card se eleva y brilla al pasar el mouse */
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(139, 92, 246, 0.55);
+  box-shadow: 0 10px 30px rgba(139, 92, 246, 0.18);
+}
+
+.div-card {
+  display: block;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.div-card p {
+  text-align: center;
+  font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+  font-size: 1.6rem;
+  margin-top: 14px;
+  color: var(--text);
+  font-weight: 300;
+  cursor: pointer;
+  transition: transform 0.3s ease, color 0.3s ease-in-out,
+              background-color 0.3s ease-in-out;
+}
+
+.div-card p:hover {
+  color: var(--accent-2);
+  text-shadow: 1px 1px #000;
+  background-color: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.5rem;
+  transform: scale(1.1);
+}
+
+
+/* =====================================================================
+   7. FOOTER
+   ===================================================================== */
+
+footer {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+footer a {
+  color: var(--accent-hover);
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: var(--accent-2);
+  text-decoration: underline;
+}
+
+/* Contenedor de la sección */
+.seccion-aboutme {
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+
+/* Aquí va el grid: texto a la izquierda, tarjeta a la derecha */
+.about {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.me {
+  width: 100%;
+}
+
+/* Columna derecha */
+.skill {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+/* Tarjeta: "Experience" a la izquierda y "3+" a la derecha */
+.photo img {
+  display: block;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 0;
+  filter: drop-shadow(10px 5px 15px rgba(139, 92, 246, 0.35));
+  background-image: radial-gradient( 
+    rgba(139, 92, 246, 0.35), rgba(158, 131, 223, 0.20));
+  height: auto;
+  gap: 0.75rem;
+  border-radius: 6px;
+  padding: 2.4rem 3rem 0 3rem;
+  width: 100%;
+  max-width: 700px;
+  border-radius: 8px;
+  border: 0.5px solid  rgba(139, 92, 246, 0.35);
+  transition: border-color 0.3s ease;
+  }
+
+  .photo img:hover{
+    border-color: #8b5cf6;
+  }
+
+  
+.profile{
+  display: flex;
+  justify-content: center;
+  font-size: 2rem;
+  margin-top: 8px;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+
+/* Títulos y párrafos */
+.me h2 {
+  background: linear-gradient(180deg, #ffffff 30%, #a9b0c4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 2.5rem;
+  text-align: left;
+  margin-bottom: 1rem;
+}
+
+.paabout {
+  font-size: 1.7rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  color: #a0aec0;
+}
+
+
+
+/* Móvil: se apila en una columna */
+@media (max-width: 768px) {
+  .about {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .me h2 {
+    text-align: center;
+  }
+}
+/* ==========================================================
+   6. DISEÑO RESPONSIVO (Para celulares y tablets)
+   ========================================================== */
+
+
+
+
+@media (max-width: 768px) {
+  .seccion-aboutme {
+    /* En pantallas pequeñas, pasa de 2 columnas a una sola vertical */
+    grid-template-columns: 1fr; 
+    gap: 2rem;
+    padding: 2rem 1rem;
+  }
+  
+  h2 {
+    text-align: center; /* Centra el título en dispositivos móviles */
+  }
+}
+
+/* ---------- CELULAR (768px o menos) ---------- */
+@media (max-width: 768px) {
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .contenedor .logo {
+    font-size: 1rem;
+  }
+
+  /* Menú desplegable (cerrado con max-height: 0) */
+  .nav-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background-color: var(--surface);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-in-out, padding 0.3s ease-in-out;
+  }
+
+  .nav-menu a {
+    font-size: 1.1rem;
+    padding: 1rem clamp(1rem, 4vw, 4rem);
+  }
+
+  /* JavaScript agrega la clase "active" y el menú se abre */
+  .nav-menu.active {
+    max-height: 300px;
+    padding: 1.5rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 3rem 1rem;
+  }
+
+  .parrafo-circulo {
+    font-size: 1rem;
+  }
+
+  .experiencia-parrafo {
+    font-size: 1.1rem;
+  }
+
+  .boton {
+    font-size: 1rem;
+  }
+}
+
+
+/* ---------- CELULAR PEQUEÑO (480px o menos) ---------- */
+@media (max-width: 480px) {
+
+  .contenedor .logo {
+    font-size: 0.8rem;
+  }
+
+  .experiencia-parrafo {
+    font-size: 1rem;
+  }
+
+  .contenedor-boton,
+  .boton {
+    width: 100%;
+    font-size: 1rem;
+  }
+}
