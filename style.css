@@ -119,6 +119,8 @@ h2::after {
   box-shadow: 0 0 80px rgba(167, 139, 250, 0.55);
   animation: float 5s ease-in-out infinite;
 }
+
+
 @keyframes float { 50% { transform: translateY(-14px); } }
 
 .btn { background: var(--gradient); border-radius: 50px; transition: transform 0.2s; }
@@ -130,4 +132,21 @@ h2::after {
 /* Respect people who prefer less motion */
 @media (prefers-reduced-motion: reduce) {
   .hero img { animation: none; }
+}
+
+/* Full-screen hero with a background banner */
+.hero {
+  max-width: none;
+  min-height: calc(100vh - 4rem);
+  justify-content: center;
+  padding: 3rem max(1.5rem, calc((100% - 900px) / 2));
+  background:
+    linear-gradient(rgba(11, 13, 23, 0.75), rgba(11, 13, 23, 0.9)),
+    url("Image/programming-background.jpg") center / cover;
+}
+
+.more {
+  display: block;
+  margin-top: 1.5rem;
+  color: var(--cyan);
 }
