@@ -1,122 +1,65 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
-    
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Enlace a la hoja de estilos CSS -->
-    <link rel="stylesheet" href="style.css">
-    <title>Portfolio Danny</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danny Santana | Web Developer in Training</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header>
+    <a class="logo" href="#home">Danny Dev</a>
+    <button id="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav id="menu">
+      <a href="#about">About me</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
 
-    <!-- HEADER - ENCABEZADO -->
-     <header>
-        <div class="contenedor">
-            <button class="menu-toggle" id="menu-toggle">
-                <span class="linea"></span>
-                <span class="linea"></span>
-                <span class="linea"></span>
-            </button>
-            <p class="logo">DANNY <span class="dev">DEV</span></p>
-            <nav class="nav-menu">
-                <a href="#">About me</a>
-                <a href="#">Projects</a>
-                <a href="#">Skills</a>
-                <a href="#">Contact</a>
-            </nav>
-            
-        </div>
-    </header>
+  <main>
+    <section id="home" class="hero">
+      <div>
+        <h1>Danny Santana</h1>
+        <p class="role">Teacher and web developer in training</p>
+        <p>I bring clear communication and problem solving from the classroom to the web.</p>
+        <a class="btn" href="#projects">View projects</a>
+      </div>
+      <img src="Image/danny-dev.png" alt="Photo of Danny Santana">
+    </section>
 
-    <div class="container-uno">
-        <!-- SECCION HERO -->
-        <section class="hero">
-            <div class="hero-parrafo"> 
-                <span class="circulo"></span>
-                <p class="parrafo-circulo">Learning & building for the web</p>
-            </div>
-            <div class="hero-titulo">
-                <h1>Full stack developer</h1>
-            </div>
-            <div class="contenedor-boton">
-                <button class="boton" type="button" id="btn-proyectos">
-                     view projects
-                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" 
-                     stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon 
-                     icon-tabler icons-tabler-outline icon-tabler-arrow-bar-down"><path stroke="none" d="M0 0h24v24H0z" fill="none" 
-                     /><path d="M12 20l0 -10" /><path d="M12 20l4 -4" /><path d="M12 20l-4 -4" /><path d="M4 4l16 0" /></svg>
-                </button>
-            </div>
+    <section id="about">
+      <h2>About me</h2>
+      <p>I am a Social Studies teacher from the Dominican Republic with a passion for technology. I am learning web development through self-study and formal courses.</p>
+    </section>
 
+    <section id="skills">
+      <h2>Skills I am building</h2>
+      <ul class="skills">
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>Git and GitHub</li>
+        <li>Communication</li>
+        <li>Problem solving</li>
+      </ul>
+    </section>
 
-            
-        </section>
+    <section id="projects">
+      <h2>Projects</h2>
+      <p>I am working on my first projects. Come back soon.</p>
+    </section>
 
-        
-            
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Would you like to talk? Send me an email.</p>
+      <a class="btn" href="mailto:dannydev@gmail.com">Email me</a>
+    </section>
+  </main>
 
-         <section class="seccion-aboutme">
-
-            <div class="about">
-                
-                <div class="me">
-                    <h2>ABOUT ME</h2>
-                    <p class="paabout">
-                        Social Studies teacher passionate about technology and training as a web developer. Currently focused on autonomous and institutional learning of HTML, CSS, JavaScript, and software development fundamentals
-                    </p>
-                    <p class="paabout">
-                        I apply the discipline, effective communication, and problem-solving skills acquired in the educational field to build web interfaces and digital projects. In constant learning and practice to strengthen my technical-practical knowledge.
-                    </p>
-                    
-                </div>
-
-                <div class="skill">
-                    
-
-                        <div class="photo">
-                            <div>
-                                <img class="img" alt="Danny Dev" src="Image/danny-dev.png"> 
-                                <p class="profile">Danny Santana</p>
-                            </div>
-                        </div>                       
-                
-                </div>
-            </div>
-        </section>
-
-        <section class="seccion-proyectos">
-         
-            <div class="proyecto-contenedor">
-              
-                <div class="div-card" id="arrow">
-                      <div class="card"></div>
-                      <p>To do List</p>
-                </div>
-
-              <div class="div-card" id="arrow">
-                      <div class="card"></div>
-                      <p>Counter App</p>
-               </div>
-
-                <div class="div-card" id="arrow">
-                      <div class="card"></div>
-                      <p>Web Page</p>
-                </div>
-
-            </div>
-        </section>
-
-       
-    </div>
-
-    <div class="container-foot">
-        <footer>
-            <a href="#">dannydev@gmail.com</a>
-        </footer>
-    </div> 
-
-    <!-- Archivo de JavaScript -->
-    <script src="main.js"></script>
+  <footer>© <span id="year"></span> Danny Santana</footer>
+  <script src="main.js"></script>
 </body>
-</html> -
+</html>
